@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Study — Aditya Bhardwaj</title>
+  <style>
+    :root{--bg:#0A0E13;--fg:#EEF1F4;--mut:#A6B0BC;--ac:#4FD1C5;--ln:#26313d}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Helvetica Neue",Arial,sans-serif}
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--ln)}
+    header a{color:var(--fg);text-decoration:none}header b{letter-spacing:.2em}
+    main{max-width:900px;margin:0 auto;padding:88px 24px}
+    .lab{color:var(--ac);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(48px,9vw,92px);line-height:.95;letter-spacing:-.05em;margin:12px 0 24px}
+    .summary{max-width:680px;color:var(--mut);font-size:20px}
+    .sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:64px}
+    section{border-top:1px solid var(--ln);padding-top:20px}
+    h2{font-size:22px;margin:0 0 10px}p{color:var(--mut);margin:0}
+  </style>
+</head>
+<body>
+  <header><b>AB</b><a href="index.html">Home</a></header>
+  <main>
+    <p class="lab" id="category"></p>
+    <h1 id="title">Project name</h1>
+    <p class="summary" id="summary">Case study details.</p>
+    <div class="sections">
+      <section><h2>Problem</h2><p id="problem">Describe the user or business problem this project addressed.</p></section>
+      <section><h2>Approach</h2><p id="approach">Describe the research, product decisions and cross-functional work.</p></section>
+      <section><h2>Impact</h2><p id="impact">Add the measurable result and outcome.</p></section>
+    </div>
+  </main>
+  <script>
+    var studies={
+      1:{category:"Case study 01 · Fintech",title:"Project name",summary:"One sentence on the problem, one on what you shipped.",impact:"+32%"},
+      2:{category:"Case study 02 · AI",title:"Project name",summary:"One sentence on the problem, one on what you shipped.",impact:"3x"},
+      3:{category:"Case study 03 · Platform",title:"Project name",summary:"One sentence on the problem, one on what you shipped.",impact:"-40%"},
+      4:{category:"Case study 04 · Growth",title:"Project name",summary:"One sentence on the problem, one on what you shipped.",impact:"1M"}
+    };
+    var key=new URLSearchParams(location.search).get("case");
+    var study=studies[key]||studies[1];
+    document.getElementById("category").textContent=study.category;
+    document.getElementById("title").textContent=study.title;
+    document.getElementById("summary").textContent=study.summary;
+    document.getElementById("impact").textContent="Result: "+study.impact+". Add the supporting context and defensible metric here.";
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aditya Bhardwaj — Product Manager</title>
+<meta name="description" content="Aditya Bhardwaj is a product manager who turns messy problems into products people use. Selected work, impact and contact.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0E13">
+<style>
+:root{--bg:#0A0E13;--fg:#EEF1F4;--mut:#8A96A5;--ac:#4FD1C5;--ln:#1E2630;--pn:#111820}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;mix-blend-mode:difference}
+header b{letter-spacing:.2em;font-size:14px}header button{font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+/* menu with beat bars */
+.menu{position:fixed;inset:0;z-index:20;visibility:hidden;transition:visibility 0s .9s}
+.menu.open{visibility:visible;transition:none}
+.bars{position:absolute;inset:0;display:flex;align-items:flex-end}
+.bars i{flex:1;height:var(--h);background:#0F1A22;border-right:1px solid var(--bg);transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*14ms)}
+.menu.open .bars i{transform:scaleY(1);animation:beat 1.6s ease-in-out calc(var(--i)*60ms) infinite alternate}
+@keyframes beat{to{transform:scaleY(.82)}}
+.menu nav{position:absolute;z-index:2;top:64px;right:24px;width:min(260px,calc(100% - 48px));height:auto;display:flex;flex-direction:column;gap:0;padding:10px;background:#111820;border:1px solid #34404d;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.menu nav a{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;padding:16px 18px;border-bottom:1px solid #28333f;opacity:0;transform:translateY(24px);transition:.5s}
+.menu nav a:last-child{border-bottom:0}
+.menu.open nav a{opacity:1;transform:none;transition-delay:calc(.25s + var(--n)*80ms)}
+.menu nav a:hover{color:var(--ac)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 0;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(10,14,19,.98) 0%,rgba(10,14,19,.88) 43%,rgba(10,14,19,.18) 68%,rgba(10,14,19,.08) 100%)}
+.hero .w{position:relative;z-index:3;width:100%}
+.hero-profile{position:absolute;z-index:2;right:max(24px,5vw);bottom:0;width:min(38vw,520px);max-height:78vh;object-fit:contain;object-position:right bottom;filter:saturate(.75) contrast(1.08);pointer-events:none}
+.hero h1{margin:0;font-size:clamp(56px,13vw,200px);line-height:.9;letter-spacing:-.05em;font-weight:800;color:#FFFFFF;text-shadow:0 3px 28px rgba(0,0,0,.72)}
+.hero h1 span{display:block;overflow:hidden}.hero h1 em{display:block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) em{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.hero p{max-width:520px;color:#CDD5DD;font-size:18px;margin:28px 0 24px;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.hero .row{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-bottom:32px}
+.cta{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:99px;background:var(--ac);color:#04201D;font-weight:600}
+.cta:hover{filter:brightness(1.1)}.lnk{border-bottom:1px solid var(--mut)}.lnk:hover{color:var(--ac);border-color:var(--ac)}
+#bars{display:block;width:100%;height:180px}
+/* sections */
+section{padding:112px 0}.lab{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:0 0 16px}
+h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.03em;line-height:1.05;margin:0 0 48px;max-width:760px}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+/* 3D stack */
+.stackwrap{display:grid;grid-template-columns:1fr;gap:32px}
+.stack{position:relative;height:420px;perspective:1400px;max-width:760px;cursor:pointer}
+.card{position:absolute;inset:0 90px 40px 0;background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.card small{color:var(--ac);letter-spacing:.15em;text-transform:uppercase;font-size:12px}
+.card h3{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;line-height:1.1;margin:8px 0}
+.card p{color:var(--mut);margin:0;max-width:440px}
+.card strong{font-size:clamp(40px,7vw,72px);letter-spacing:-.04em;line-height:1;color:var(--ac)}
+.card .f{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.ctl{display:flex;gap:12px;align-items:center;color:var(--mut)}.ctl button{width:48px;height:48px;border:1px solid var(--ln);border-radius:50%;font-size:20px}.ctl button:hover{border-color:var(--ac);color:var(--ac)}
+/* wall */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.wall a{background:var(--bg);padding:24px 20px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}
+.wall a:hover{background:var(--ac);color:#04201D}.wall span{font-size:13px;color:var(--mut)}.wall a:hover span{color:#04201D}.wall b{font-size:18px;line-height:1.2}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;border-top:1px solid var(--ln);padding-top:40px}
+.stats strong{display:block;font-size:clamp(48px,8vw,88px);letter-spacing:-.04em;line-height:1}.stats>div>span{color:var(--mut)}
+/* about */
+.two{display:grid;grid-template-columns:1fr;gap:48px}@media(min-width:860px){.two{grid-template-columns:1fr 1fr}}
+.exp{list-style:none;margin:0;padding:0}.exp li{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid var(--ln)}.exp span{color:var(--mut);white-space:nowrap}
+.big{display:inline-block;font-size:clamp(28px,6vw,72px);letter-spacing:-.03em;font-weight:700;word-break:break-word}.big:hover{color:var(--ac)}
+#contact .email{display:inline-block;font-size:18px;line-height:1.4;font-weight:500;letter-spacing:0;word-break:break-word}.email:hover{color:var(--ac)}
+footer{border-top:1px solid var(--ln);padding:32px 0;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:600px){.card{inset:0 40px 30px 0;padding:22px}.stack{height:400px}}
+@media(max-width:860px){.hero-profile{right:-12vw;width:72vw;bottom:0;opacity:.72}.hero h1{position:relative;text-shadow:0 3px 24px var(--bg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 em,.rv,.menu nav a{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+<header><b>AB</b><button id="mb" aria-expanded="false" aria-controls="menu">Menu</button></header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="bars" id="mbars"></div>
+  <nav aria-label="Main menu">
+    <a href="#work" style="--n:0">Projects</a>
+    <a href="certifications.html" style="--n:1">Certifications</a>
+    <a href="#wall" style="--n:2">Ideas</a>
+    <a href="#about" style="--n:3">Personal</a>
+  </nav>
+</div>
+
+<main>
+<div class="hero"><div class="w">
+  <h1 aria-label="Aditya Bhardwaj"><span><em>Aditya</em></span><span><em>Bhardwaj</em></span></h1>
+  <p>Product manager. I turn messy problems into products people actually use. <!-- EDIT: your one-line pitch --></p>
+  <div class="row"><a class="cta" href="#work">See the work</a><a class="lnk" href="resume.pdf">Download resume</a></div>
+</div><img class="hero-profile" src="aditya-profile.jpg" alt="Aditya Bhardwaj portrait"><canvas id="bars" aria-hidden="true"></canvas></div>
+
+<section id="work"><div class="w">
+  <p class="lab rv">Selected work</p><h2 class="rv">Four products, one habit: start with the user, end with the number.</h2>
+  <div class="stackwrap rv">
+    <div class="stack" id="stack" aria-live="polite">
+      <!-- EDIT: replace each card with a real case study. Add or remove .card blocks freely. -->
+      <article class="card"><div><small>Case study 01 · Fintech</small><h3>Project name</h3><p>One sentence on the problem, one on what you shipped.</p></div><div class="f"><strong>+32%</strong><a class="lnk" href="case-study.html?case=1">Read case study</a></div></article>
+      <article class="card"><div><small>Case study 02 · AI</small><h3>Project name</h3><p>One sentence on the problem, one on what you shipped.</p></div><div class="f"><strong>3x</strong><a class="lnk" href="case-study.html?case=2">Read case study</a></div></article>
+      <article class="card"><div><small>Case study 03 · Platform</small><h3>Project name</h3><p>One sentence on the problem, one on what you shipped.</p></div><div class="f"><strong>-40%</strong><a class="lnk" href="case-study.html?case=3">Read case study</a></div></article>
+      <article class="card"><div><small>Case study 04 · Growth</small><h3>Project name</h3><p>One sentence on the problem, one on what you shipped.</p></div><div class="f"><strong>1M</strong><a class="lnk" href="case-study.html?case=4">Read case study</a></div></article>
+    </div>
+    <div class="ctl"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button><span id="cnt">1 / 4</span></div>
+  </div>
+</div></section>
+
+<section id="wall"><div class="w">
+  <p class="lab rv">Shipped</p><h2 class="rv">A wall of things I helped bring to life.</h2>
+  <div class="wall rv" id="wallgrid"></div>
+</div></section>
+
+<section id="impact"><div class="w">
+  <p class="lab rv">Impact</p><h2 class="rv">Numbers that moved. <!-- EDIT: use real, defensible figures --></h2>
+  <div class="stats rv">
+    <div><strong><span data-n="12">0</span>+</strong><span>Products and features launched</span></div>
+    <div><strong><span data-n="40">0</span>%</strong><span>Faster delivery after process changes</span></div>
+    <div><strong><span data-n="5">0</span></strong><span>Cross-functional teams led</span></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="w two">
+  <div class="rv"><p class="lab">About</p><h2>Part engineer, part strategist, always curious.</h2>
+    <p style="color:var(--mut);max-width:520px">I studied computer science and political science, then worked in technology and financial information services. I like working where product, data and policy meet. <!-- EDIT: your story --></p></div>
+  <ul class="exp rv">
+    <li><div><b>Role title</b><br><span>Company</span></div><span>2023 – Now</span></li>
+    <li><div><b>Role title</b><br><span>Company</span></div><span>2020 – 2023</span></li>
+    <li><div><b>B.Tech</b><br><span>Computer Science &amp; Engineering</span></div></li>
+    <li><div><b>Masters</b><br><span>Political Science &amp; International Relations</span></div></li>
+  </ul>
+</div></section>
+
+<section id="contact"><div class="w">
+  <p class="lab rv">Contact</p><h2 class="rv">Building something? Let’s talk.</h2>
+  <a class="email rv" href="mailto:aditya111projects@gmail.com">aditya111projects@gmail.com</a>
+  <p class="rv" style="margin-top:24px"><a class="lnk" href="https://www.linkedin.com/">LinkedIn</a> &nbsp; <a class="lnk" href="https://github.com/">GitHub</a></p>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© <span id="yr"></span> Aditya Bhardwaj</span><a href="#top" class="lnk">Back to top</a></div></footer>
+
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* menu bars */
+  var mbars=document.getElementById('mbars'),menu=document.getElementById('menu'),mb=document.getElementById('mb');
+  for(var i=0;i<40;i++){var b=document.createElement('i');b.style.setProperty('--i',i);b.style.setProperty('--h',(35+Math.abs(Math.sin(i*1.7))*55)+'%');mbars.appendChild(b)}
+  function tog(o){menu.classList.toggle('open',o);mb.textContent=o?'Close':'Menu';mb.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''}
+  mb.onclick=function(){tog(!menu.classList.contains('open'))};
+  menu.querySelectorAll('a').forEach(function(a){a.onclick=function(){tog(false)}});
+  addEventListener('keydown',function(e){if(e.key==='Escape')tog(false)});
+  /* hero bars */
+  var cv=document.getElementById('bars'),cx=cv.getContext('2d'),W,H,N,mx=.5;
+  function size(){var r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);N=Math.max(24,Math.floor(W/18))}
+  size();addEventListener('resize',size);addEventListener('pointermove',function(e){mx=e.clientX/innerWidth});
+  function draw(t){cx.clearRect(0,0,W,H);var bw=W/N;
+    for(var i=0;i<N;i++){var x=i/N,d=x-mx,g=Math.exp(-d*d*40);
+      var h=Math.max(3,(.22+.18*Math.sin(t/700+i*.6)+.12*Math.sin(t/410+i*1.3)+.55*g)*H*.9);
+      cx.fillStyle='rgba(79,209,197,'+(.2+.65*g)+')';cx.fillRect(i*bw+2,H-h,bw-4,h)}
+    if(!rm)requestAnimationFrame(draw)}
+  requestAnimationFrame(draw);
+  /* 3D stack */
+  var cards=[].slice.call(document.querySelectorAll('.card')),a=0,n=cards.length,cnt=document.getElementById('cnt'),st=document.getElementById('stack');
+  function lay(){cards.forEach(function(c,i){var o=(i-a+n)%n;
+    c.style.transform='translate3d('+o*26+'px,'+o*-22+'px,'+o*-60+'px) scale('+(1-o*.05)+')';
+    c.style.opacity=o>3?0:1-o*.2;c.style.zIndex=n-o;c.style.pointerEvents=o?'none':'auto';c.setAttribute('aria-hidden',o?'true':'false')});
+    cnt.textContent=(a+1)+' / '+n}
+  function go(d){a=(a+d+n)%n;lay()}
+  document.getElementById('next').onclick=function(){go(1)};document.getElementById('prev').onclick=function(){go(-1)};
+  st.addEventListener('click',function(e){if(!e.target.closest('a'))go(1)});
+  var sx=null;st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  st.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null});
+  lay();
+  /* wall (EDIT: names and outcomes) */
+  var items=[['Payments flow','Conversion up'],['Onboarding','Time-to-value down'],['Search','Relevance improved'],['Dashboards','Adopted by teams'],['Alerts','Noise cut'],['API platform','Partners live'],['Mobile app','Rated 4.7'],['AI assistant','Support deflected'],['Pricing page','Revenue lift'],['Data pipeline','Latency halved'],['Reporting','Hours saved'],['Roadmap tool','Alignment won']];
+  var g=document.getElementById('wallgrid');items.forEach(function(it,i){var l=document.createElement('a');l.href='#';l.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span><b>'+it[0]+'<br><small style="font-weight:400;opacity:.7">'+it[1]+'</small></b>';g.appendChild(l)});
+  /* reveal + counters */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');
+    e.target.querySelectorAll('[data-n]').forEach(function(s){var T=+s.dataset.n,t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1200);s.textContent=Math.round(T*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
+    io.unobserve(e.target)})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){if(rm){el.classList.add('in');el.querySelectorAll('[data-n]').forEach(function(s){s.textContent=s.dataset.n})}else io.observe(el)});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
