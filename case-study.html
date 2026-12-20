@@ -5,45 +5,159 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Case Study — Aditya Bhardwaj</title>
   <style>
-    :root{--bg:#0A0E13;--fg:#EEF1F4;--mut:#A6B0BC;--ac:#4FD1C5;--ln:#26313d}
+    :root{--bg:#0A0E13;--fg:#EEF1F4;--mut:#A6B0BC;--ac:#4FD1C5;--ln:#26313d;--panel:#111820}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Helvetica Neue",Arial,sans-serif}
-    header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--ln)}
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:rgba(10,14,19,.92);backdrop-filter:blur(12px);z-index:5}
     header a{color:var(--fg);text-decoration:none}header b{letter-spacing:.2em}
-    main{max-width:900px;margin:0 auto;padding:88px 24px}
+    main{max-width:1120px;margin:0 auto;padding:72px 24px 96px}
     .lab{color:var(--ac);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
     h1{font-size:clamp(48px,9vw,92px);line-height:.95;letter-spacing:-.05em;margin:12px 0 24px}
+    h2{font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-.03em;margin:0 0 24px}
+    h3{margin:0 0 8px}
     .summary{max-width:680px;color:var(--mut);font-size:20px}
-    .sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:64px}
-    section{border-top:1px solid var(--ln);padding-top:20px}
-    h2{font-size:22px;margin:0 0 10px}p{color:var(--mut);margin:0}
+    .hero{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;min-height:380px;padding:48px 0 64px;border-bottom:1px solid var(--ln)}
+    .compass-mark{width:180px;height:180px}
+    .sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:64px 0}
+    .sections section{border:1px solid var(--ln);border-top:3px solid var(--ac);border-radius:12px;padding:24px;background:var(--panel)}
+    .sections h2{font-size:22px;letter-spacing:-.01em;margin-bottom:12px}
+    p{color:var(--mut);margin:0}
+    .block{border-top:1px solid var(--ln);padding:72px 0}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:32px}
+    .metric{background:var(--panel);padding:24px}.metric strong{display:block;color:var(--ac);font-size:38px;line-height:1;margin-bottom:10px}.metric span{color:var(--mut);font-size:14px}
+    .journey{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:12px;margin-top:32px;overflow-x:auto;padding-bottom:8px}
+    .step{min-width:150px;border:1px solid var(--ln);border-radius:12px;padding:18px;background:var(--panel)}.step b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ac);color:#04201D;margin-bottom:14px}.step p{font-size:14px}
+    .diagram{display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:center;gap:12px;margin-top:32px}
+    .diagram .node{min-height:150px;border:1px solid var(--ln);border-radius:12px;padding:22px;background:var(--panel)}.diagram .node.accent{border-color:var(--ac)}
+    .arrow{text-align:center;color:var(--ac);font-size:28px}
+    .module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+    .module{border:1px solid var(--ln);border-radius:12px;padding:22px;background:var(--panel)}.module small{color:var(--ac);letter-spacing:.14em;text-transform:uppercase}.module p{margin-top:8px;font-size:14px}
+    .gallery{margin:0}.gallery p{margin-bottom:28px}
+    .shots{display:grid;grid-template-columns:1fr;gap:28px}
+    figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:#111820}
+    figure img{display:block;width:100%;height:auto}
+    figcaption{padding:16px 18px;color:var(--mut);font-size:14px}.shots figure:first-child{grid-column:1/-1}
+    .scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}.scope div{border:1px solid var(--ln);border-radius:12px;padding:24px}.scope h3{color:var(--ac)}
+    .notes{border-left:3px solid var(--ac);padding:16px 20px;background:var(--panel);color:var(--mut);margin-top:32px}
+    @media(min-width:760px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}.compass-mark{width:120px;height:120px}.sections,.module-grid,.scope{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.diagram{grid-template-columns:1fr}.diagram .arrow{transform:rotate(90deg)}}
   </style>
 </head>
 <body>
   <header><b>AB</b><a href="index.html">Home</a></header>
   <main>
-    <p class="lab" id="category"></p>
-    <h1 id="title">Project name</h1>
-    <p class="summary" id="summary">Case study details.</p>
+    <div class="hero">
+      <div>
+        <p class="lab" id="category"></p>
+        <h1 id="title">Project name</h1>
+        <p class="summary" id="summary">Case study details.</p>
+      </div>
+      <svg class="compass-mark" id="capitalCompassBrand" viewBox="0 0 180 180" role="img" aria-label="Capital Compass logo">
+        <circle cx="90" cy="90" r="78" fill="#111820" stroke="#4FD1C5" stroke-width="3"/>
+        <circle cx="90" cy="90" r="7" fill="#4FD1C5"/>
+        <path d="M90 23l17 59-17 75-17-75z" fill="#EEF1F4"/>
+        <path d="M90 23l17 59-17 8z" fill="#4FD1C5"/>
+        <path d="M90 157l-17-75 17 8z" fill="#A6B0BC"/>
+        <text x="90" y="177" text-anchor="middle" fill="#A6B0BC" font-size="10" letter-spacing="3">CAPITAL COMPASS</text>
+      </svg>
+    </div>
     <div class="sections">
       <section><h2>Problem</h2><p id="problem">Describe the user or business problem this project addressed.</p></section>
       <section><h2>Approach</h2><p id="approach">Describe the research, product decisions and cross-functional work.</p></section>
       <section><h2>Impact</h2><p id="impact">Add the measurable result and outcome.</p></section>
     </div>
+    <section class="block" id="overviewBlock">
+      <p class="lab">Project at a glance</p>
+      <h2>One local-first product, several paths to financial clarity.</h2>
+      <div class="metrics">
+        <div class="metric"><strong>Static</strong><span>Single-page MVP with no application server</span></div>
+        <div class="metric"><strong>Local</strong><span>Browser localStorage for records and profile state</span></div>
+        <div class="metric"><strong>6</strong><span>Main experience areas: overview, wealth, insights, academy, labs and settings</span></div>
+        <div class="metric"><strong>MVP</strong><span>Prototype scope, not an authenticated financial service</span></div>
+      </div>
+    </section>
+    <section class="block" id="journeyBlock">
+      <p class="lab">User journey</p>
+      <h2>From first entry to an informed next step.</h2>
+      <div class="journey">
+        <div class="step"><b>1</b><h3>Enter</h3><p>Create a local profile or skip and continue.</p></div>
+        <div class="step"><b>2</b><h3>Record</h3><p>Add assets, liabilities, income, expenses or investments.</p></div>
+        <div class="step"><b>3</b><h3>Understand</h3><p>Review net worth, cash flow and monthly savings context.</p></div>
+        <div class="step"><b>4</b><h3>Explore</h3><p>Inspect allocation flags and run financial calculators.</p></div>
+        <div class="step"><b>5</b><h3>Learn</h3><p>Use Academy lessons, bookmarks and quiz progress.</p></div>
+      </div>
+    </section>
+    <section class="block" id="systemBlock">
+      <p class="lab">System representation</p>
+      <h2>A deliberately simple MVP architecture.</h2>
+      <div class="diagram">
+        <div class="node"><h3>User</h3><p>Uses the responsive browser interface to enter records and explore results.</p></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node accent"><h3>Capital Compass</h3><p>Static HTML and JavaScript renders the dashboard and financial modules.</p></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node"><h3>Browser storage</h3><p>Local profile and financial state are persisted on the same device.</p></div>
+      </div>
+    </section>
+    <section class="block" id="modulesBlock">
+      <p class="lab">Product map</p>
+      <h2>The experience areas built in the MVP.</h2>
+      <div class="module-grid">
+        <div class="module"><small>Overview</small><h3>Financial position</h3><p>Net-worth entry, monthly cash flow and recent activity.</p></div>
+        <div class="module"><small>Wealth</small><h3>Records and drill-down</h3><p>Assets, liabilities, income, expenses, transfers and investments.</p></div>
+        <div class="module"><small>Intelligence</small><h3>Read the data</h3><p>Allocation views, data-quality flags and savings insight.</p></div>
+        <div class="module"><small>Labs</small><h3>Illustrative calculators</h3><p>SIP, lump sum, compound interest, inflation and EMI scenarios.</p></div>
+        <div class="module"><small>Academy</small><h3>Learning support</h3><p>Five draft lessons, topic filters, bookmarks, progress and quizzes.</p></div>
+        <div class="module"><small>Settings</small><h3>Control and portability</h3><p>Profile, currency, JSON export/import and local data deletion.</p></div>
+      </div>
+    </section>
+    <section class="gallery" id="capitalCompassGallery" aria-label="Capital Compass screenshots">
+      <p class="lab">Visual walkthrough</p>
+      <h2>How Capital Compass works.</h2>
+      <p>Selected MVP surfaces captured from the working prototype.</p>
+      <div class="shots">
+        <figure><img src="capital-compass-overview.png" alt="Capital Compass overview dashboard"><figcaption>Overview: financial position and monthly income, expenses and savings context.</figcaption></figure>
+        <figure><img src="capital-compass-wealth.png" alt="Capital Compass wealth view"><figcaption>Wealth: net-worth and asset tracking workflows.</figcaption></figure>
+        <figure><img src="capital-compass-insights.png" alt="Capital Compass intelligence view"><figcaption>Insights: allocation and financial data-quality indicators.</figcaption></figure>
+        <figure><img src="capital-compass-labs.png" alt="Capital Compass calculators"><figcaption>Labs: savings and investment calculators and scenarios.</figcaption></figure>
+        <figure><img src="capital-compass-academy.png" alt="Capital Compass Academy"><figcaption>Academy: short financial lessons organised by topic.</figcaption></figure>
+      </div>
+    </section>
+    <section class="block" id="scopeBlock">
+      <p class="lab">Scope and readiness</p>
+      <h2>What was built—and what still requires work.</h2>
+      <div class="scope">
+        <div><h3>Included in this release</h3><p>Local onboarding/profile, financial records, dashboard, intelligence views, Labs calculators, Academy, data export/import/delete and responsive layouts.</p></div>
+        <div><h3>Not included or gated</h3><p>Accounts and real authentication, cross-device sync, backend storage, Markets, AI, bank sync and licensed integrations.</p></div>
+      </div>
+      <div class="notes">Before public launch: Indian legal/compliance review, Terms and Privacy Notice review, Academy expert review, accessibility audit and calculation test-vector review are identified in the project README.</div>
+    </section>
   </main>
   <script>
     var studies={
-      1:{category:"Case study 01 · Fintech",title:"Project name",summary:"One sentence on the problem, one on what you shipped.",impact:"+32%"},
+      1:{
+        category:"Case study 01 · Personal finance",
+        title:"Capital Compass",
+        summary:"A privacy-first personal finance web app that helps users understand money and navigate wealth.",
+        problem:"People need a clear view of their net worth, cash flow and progress toward financial goals, while retaining control of their personal financial data.",
+        approach:"Built a responsive static MVP covering onboarding, wealth tracking, dashboard insights, allocation and data-quality flags, calculators, learning lessons and local data export/import/delete.",
+        impact:"Released an MVP where financial data stays in browser localStorage and is not sent anywhere. Backend accounts and sensitive integrations remain intentionally out of scope until a backend and required reviews are completed."
+      },
       2:{category:"Case study 02 · AI",title:"Project name",summary:"One sentence on the problem, one on what you shipped.",impact:"3x"},
       3:{category:"Case study 03 · Platform",title:"Project name",summary:"One sentence on the problem, one on what you shipped.",impact:"-40%"},
       4:{category:"Case study 04 · Growth",title:"Project name",summary:"One sentence on the problem, one on what you shipped.",impact:"1M"}
     };
     var key=new URLSearchParams(location.search).get("case");
     var study=studies[key]||studies[1];
+    var isCapitalCompass=key==="1" || key===null;
+    ["overviewBlock","journeyBlock","systemBlock","modulesBlock","capitalCompassGallery","scopeBlock"].forEach(function(id){document.getElementById(id).hidden=!isCapitalCompass});
+    if(!isCapitalCompass) document.getElementById("capitalCompassBrand").hidden=true;
+    if(!isCapitalCompass){document.querySelectorAll(".hero").forEach(function(el){el.style.gridTemplateColumns="1fr"})}
     document.getElementById("category").textContent=study.category;
     document.getElementById("title").textContent=study.title;
     document.getElementById("summary").textContent=study.summary;
-    document.getElementById("impact").textContent="Result: "+study.impact+". Add the supporting context and defensible metric here.";
+    if(study.problem) document.getElementById("problem").textContent=study.problem;
+    if(study.approach) document.getElementById("approach").textContent=study.approach;
+    document.getElementById("impact").textContent=study.impact;
   </script>
 </body>
 </html>
